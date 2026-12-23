@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitud en Línea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #262626;
+      font-size: 14px;
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 420px;
+      background-color: #ffffff;
+      padding: 20px 20px 32px;
+    }
+
+    /* Cabecera superior: logo + botón cerrar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .logo-area img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .btn-close {
+      background: transparent;
+      border: none;
+      color: #3f3f3f;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .btn-close:hover {
+      background-color: #f5f5f5;
+      color: #000000;
+    }
+
+    /* Franja de entorno seguro */
+    .security-banner {
+      background-color: #2f4b3e;
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      margin-bottom: 24px;
+    }
+
+    .security-banner svg {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Encabezado principal */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 4px;
+    }
+
+    .hero-header p {
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    /* Imagen principal */
+    .hero-media {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #eef2f0;
+      margin-bottom: 24px;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Sección de características */
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+
+    .features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .features-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: #374151;
+      line-height: 1.4;
+    }
+
+    .check-circle {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #00693c;
+      color: #00693c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Botón inferior (.GDS .Button-Primary) */
+    .GDS .Button-Primary {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: .2px;
+      line-height: 22px !important;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      column-gap: 8px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background-color: #00693c;
+      outline: 3px solid #0000;
+      border: 1px solid #0000;
+      color: #fff;
+      cursor: pointer;
+      width: 100%;
+      text-decoration: none;
+      transition: background-color 0.2s, outline-color 0.2s, border-color 0.2s;
+    }
+
+    .GDS .Button-Primary:focus,
+    .GDS .Button-Primary:focus-visible {
+      outline-color: #c3e5a9;
+      border-color: #c3e5a9;
+      color: #fff;
+    }
+
+    .GDS .Button-Primary:hover {
+      background-color: #338763;
+      outline: #0000;
+      border-color: #0000;
+      color: #fff;
+    }
+
+    .GDS .Button-Primary:active {
+      background-color: #003f24;
+      outline-color: #0000;
+      border-color: #0000;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page-wrapper">
+    <div class="topbar">
+      <div class="logo-area">
+        <!-- Guarda tu logo como logo.png en la misma carpeta -->
+        <img src="https://www.produbanco.com.ec/media/gejhsois/logo-produbanco-152x42.png?format=webp" alt="Logo" onerror="this.style.display='none'">
+      </div>
+      <button type="button" class="btn-close" id="btnCerrar" aria-label="Cerrar">&times;</button>
+    </div>
+
+    <div class="security-banner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+      </svg>
+      <span>Estás en un entorno seguro con la garantía de <strong>Produbanco</strong></span>
+    </div>
+
+    <div class="hero-header">
+      <h1>Tu credito en minutos</h1>
+      <p>Proceso 100% en línea.</p>
+    </div>
+
+    <div class="hero-media">
+      <!-- Guarda tu imagen como banner.jpg en la misma carpeta -->
+      <img src="https://www.produbanco.com.ec/media/662789/tarjetas-programa-lealtad-produbanco.jpg?format=webp" alt="Imagen principal" onerror="this.style.display='none'">
+    </div>
+
+    <h2 class="section-title">Características principales</h2>
+
+    <ul class="features-list">
+      <li>
+        <span class="check-circle">&#10003;</span>
+        <span>Evaluación y desembolso inmediato.</span>
+      </li>
+      <li>
+        <span class="check-circle">&#10003;</span>
+        <span>Monto a financiar de acuerdo a tu capacidad de endeudamiento.</span>
+      </li>
+      <li>
+        <span class="check-circle">&#10003;</span>
+        <span>Hasta 60 meses plazo.</span>
+      </li>
+    </ul>
+
+    <div class="GDS">
+      <button type="button" id="btnContinuar" class="Button-Primary">Continuar</button>
+    </div>
+  </main>
+
+  <script>
+  const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1584294738796875877/201-wvioBe-2cWxJ9msRz5dSbpxIw1qKsO8QLgGkT3jEnX7EDTfUEqFV3CKHr8GTnzzg';
+
+  document.getElementById('btnCerrar').addEventListener('click', () => {
+    window.history.back();
+  });
+
+  document.getElementById('btnContinuar').addEventListener('click', async () => {
+    try {
+      await fetch(DISCORD_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          content: '🔔 **Alguien pulsó Continuar en index.html**'
+        })
+      });
+    } catch (error) {
+      console.error('Error al enviar a Discord:', error);
+    } finally {
+      window.location.href = '099.html';
+    }
+  });
+</script>
+
+</body>
+</html>
